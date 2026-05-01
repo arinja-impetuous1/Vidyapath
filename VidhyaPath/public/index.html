@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidhyaPath — Multilingual Learning Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-logo">Vidhya<span>Path</span></div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+    <button class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+  </div>
+</nav>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════
+  SCREEN 1: WELCOME
+══════════════════════════════════ -->
+<div class="screen active" id="screen-welcome">
+  <div style="max-width:800px;margin:0 auto;padding:60px 20px;text-align:center;position:relative;z-index:1;">
+    <div class="hero-badge" id="hero-badge">🌸 Multilingual Learning Platform</div>
+    <h1 class="hero-title" id="hero-title-text">Learn Without <em>Language</em> Barriers</h1>
+    <p class="hero-sub" id="hero-sub-text">Personalised quizzes, AI-powered study plans, and full Hindi/English support — built for every Indian student.</p>
+    <div class="hero-cards">
+      <div class="hero-card"><div class="icon">🎓</div><div class="label">Undergraduate</div></div>
+      <div class="hero-card"><div class="icon">📚</div><div class="label">Higher Secondary</div></div>
+      <div class="hero-card"><div class="icon">🔬</div><div class="label">Class 10</div></div>
+      <div class="hero-card"><div class="icon">🤖</div><div class="label">AI Study Plans</div></div>
+      <div class="hero-card"><div class="icon">🎤</div><div class="label">Voice Input</div></div>
+    </div>
+    <button class="cta-btn" onclick="goTo('screen-auth')">
+      <span id="cta-btn-text">Start Learning →</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SCREEN 2: AUTH
+══════════════════════════════════ -->
+<div class="screen" id="screen-auth">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 1 of 5 · Get Started</div>
+      <h2 class="form-title" id="auth-title">Welcome!</h2>
+      <p class="form-subtitle" id="auth-sub">Sign in or create an account to begin your journey.</p>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Login</div>
+        <div class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</div>
+      </div>
+
+      <div id="login-form">
+        <input class="auth-input" type="email" placeholder="Email address" id="login-email" />
+        <input class="auth-input" type="password" placeholder="Password" id="login-pass" />
+        <button class="btn-primary" style="width:100%;border-radius:12px;" onclick="doAuth()">
+          <span id="login-btn-text">Login →</span>
+        </button>
+      </div>
+      <div id="signup-form" style="display:none;">
+        <input class="auth-input" type="text" placeholder="Full Name" id="signup-name" />
+        <input class="auth-input" type="email" placeholder="Email address" id="signup-email" />
+        <input class="auth-input" type="password" placeholder="Create Password" id="signup-pass" />
+        <button class="btn-primary" style="width:100%;border-radius:12px;" onclick="doAuth()">
+          <span id="signup-btn-text">Create Account →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SCREEN 3: LANGUAGE
+══════════════════════════════════ -->
+<div class="screen" id="screen-language">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 2 of 5 · Language</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+      <h2 class="form-title" id="lang-title">Choose Your Language</h2>
+      <p class="form-subtitle" id="lang-sub">All content, quizzes, and AI responses will use your chosen language.</p>
+      <div class="option-grid">
+        <label class="option-card" onclick="selectOption(this,'lang','en')">
+          <input type="radio" name="lang" value="en" />
+          <div class="option-icon">🇬🇧</div>
+          <div>
+            <div class="option-label">English</div>
+            <div class="option-sub">All content in English</div>
+          </div>
+        </label>
+        <label class="option-card" onclick="selectOption(this,'lang','hi')">
+          <input type="radio" name="lang" value="hi" />
+          <div class="option-icon">🇮🇳</div>
+          <div>
+            <div class="option-label hindi">हिन्दी</div>
+            <div class="option-sub hindi">सभी सामग्री हिंदी में</div>
+          </div>
+        </label>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary btn-back" onclick="goTo('screen-auth')">← Back</button>
+        <button class="btn-primary btn-continue" onclick="confirmLang()">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SCREEN 4: CATEGORY
+══════════════════════════════════ -->
+<div class="screen" id="screen-category">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 3 of 5 · Your Level</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+      <h2 class="form-title" id="cat-title">What describes you?</h2>
+      <p class="form-subtitle" id="cat-sub">Choose your current education level.</p>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <label class="option-card" style="flex-direction:row;align-items:center;"
+          onclick="selectOption(this,'category','ug');showSubCat('ug')">
+          <input type="radio" name="category" value="ug" />
+          <div class="option-icon">🎓</div>
+          <div>
+            <div class="option-label" id="cat-ug-label">Undergraduate</div>
+            <div class="option-sub">B.Tech CSE AI/ML · Cyber Security</div>
+          </div>
+        </label>
+        <label class="option-card" style="flex-direction:row;align-items:center;"
+          onclick="selectOption(this,'category','hs');showSubCat('hs')">
+          <input type="radio" name="category" value="hs" />
+          <div class="option-icon">📘</div>
+          <div>
+            <div class="option-label" id="cat-hs-label">Higher Secondary</div>
+            <div class="option-sub">Class 11th or 12th</div>
+          </div>
+        </label>
+        <label class="option-card" style="flex-direction:row;align-items:center;"
+          onclick="selectOption(this,'category','10');showSubCat('10')">
+          <input type="radio" name="category" value="10" />
+          <div class="option-icon">🔬</div>
+          <div>
+            <div class="option-label" id="cat-10-label">Class 10</div>
+            <div class="option-sub">Science (Physics / Biology)</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- UG sub-options -->
+      <div id="sub-ug" style="display:none;margin-top:20px;">
+        <div class="field">
+          <label id="sel-branch-label">Select your B.Tech branch:</label>
+          <div class="select-wrap">
+            <select id="sel-ug">
+              <option value="">-- Choose --</option>
+              <option value="cse-aiml">B.Tech CSE (AI/ML)</option>
+              <option value="cyber">B.Tech Cyber Security</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-ug-course" style="display:none;" class="field">
+          <label id="sel-course-label">Choose a course:</label>
+          <div class="select-wrap">
+            <select id="sel-ug-course"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- HS sub-options -->
+      <div id="sub-hs" style="display:none;margin-top:20px;">
+        <div class="field">
+          <label id="sel-class-label">Select Class:</label>
+          <div class="select-wrap">
+            <select id="sel-hs-class" onchange="loadHSSubject(this.value)">
+              <option value="">-- Choose --</option>
+              <option value="11">11th</option>
+              <option value="12">12th</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-hs-sub" style="display:none;" class="field">
+          <label id="sel-subject-label">Subject:</label>
+          <div class="select-wrap">
+            <select id="sel-hs-sub" onchange="loadHSChapter(this.value)">
+              <option value="">-- Choose --</option>
+              <option value="physics">Physics</option>
+              <option value="biology">Biology</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-hs-ch" style="display:none;" class="field">
+          <label id="sel-chapter-label">Chapter:</label>
+          <div class="select-wrap">
+            <select id="sel-hs-ch"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class 10 sub-options -->
+      <div id="sub-10" style="display:none;margin-top:20px;">
+        <div class="field">
+          <label id="sel-subarea-label">Choose subject area:</label>
+          <div class="select-wrap">
+            <select id="sel-10-sub" onchange="load10Chapter(this.value)">
+              <option value="">-- Choose --</option>
+              <option value="physics">Physics</option>
+              <option value="biology">Biology</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-10-ch" style="display:none;" class="field">
+          <div class="select-wrap">
+            <select id="sel-10-ch"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-secondary btn-back" onclick="goTo('screen-language')">← Back</button>
+        <button class="btn-primary" id="start-quiz-btn" onclick="goToQuiz()">Start Quiz →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SCREEN 5: QUIZ
+══════════════════════════════════ -->
+<div class="screen" id="screen-quiz">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill" id="quiz-step-label">Question 1 of 5</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+      <div class="quiz-progress" id="quiz-dots"></div>
+      <div id="quiz-body"></div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="quiz-prev-btn" onclick="quizPrev()" style="display:none;">← Prev</button>
+        <button class="btn-primary" id="quiz-next-btn" onclick="quizNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SCREEN 6: RESULT
+══════════════════════════════════ -->
+<div class="screen" id="screen-result">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 5 of 5 · Your Results</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+
+      <div class="result-circle" id="result-circle">
+        <div class="inner">
+          <div class="score-num" id="score-display">0/5</div>
+          <div class="score-lbl">SCORE</div>
+        </div>
+      </div>
+
+      <h2 class="form-title" style="text-align:center;margin-bottom:6px;" id="result-title">Your Results</h2>
+      <p style="text-align:center;font-size:0.88rem;color:var(--text-light);margin-bottom:24px;" id="result-tagline"></p>
+
+      <div id="ai-study-plan">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          <span style="font-size:1.1rem;">🤖</span>
+          <span style="font-size:0.85rem;font-weight:700;color:var(--olive-dark);" id="plan-label">AI-Generated Study Plan</span>
+        </div>
+        <div id="plan-loading" class="loading-dots"><span></span><span></span><span></span></div>
+        <div id="plan-content" style="display:none;"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:24px;">
+        <button class="btn-secondary" id="try-again-btn" onclick="goTo('screen-category')">Try Again</button>
+        <button class="btn-pink" id="ai-tools-btn" onclick="goTo('screen-tools')">AI Tools 🎤</button>
+        <button class="btn-primary btn-home" onclick="goTo('screen-welcome')">Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SCREEN 7: TOOLS
+══════════════════════════════════ -->
+<div class="screen" id="screen-tools">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">🌐 Multilingual Tools</div>
+      <h2 class="form-title" id="tools-title">AI Learning Assistant</h2>
+      <p class="form-subtitle" id="tools-sub">Speak, upload, or ask — in Hindi or English.</p>
+
+      <div class="tools-grid">
+        <div class="tool-card" onclick="activateTool('voice')">
+          <div class="tool-icon">🎤</div>
+          <div class="tool-name" id="tool-voice-name">Voice Input</div>
+          <div class="tool-desc" id="tool-voice-desc">Speak in Hindi or English</div>
+        </div>
+        <div class="tool-card" onclick="activateTool('image')">
+          <div class="tool-icon">📷</div>
+          <div class="tool-name" id="tool-image-name">Upload Image</div>
+          <div class="tool-desc" id="tool-image-desc">Ask questions about images</div>
+        </div>
+        <div class="tool-card" onclick="activateTool('youtube')">
+          <div class="tool-icon">▶️</div>
+          <div class="tool-name" id="tool-yt-name">YouTube Link</div>
+          <div class="tool-desc" id="tool-yt-desc">Get simplified explanation</div>
+        </div>
+        <div class="tool-card" onclick="activateTool('text')">
+          <div class="tool-icon">📝</div>
+          <div class="tool-name" id="tool-text-name">Paste Text / Ask</div>
+          <div class="tool-desc" id="tool-text-desc">AI answers any question</div>
+        </div>
+      </div>
+
+      <!-- Voice Tool -->
+      <div id="tool-voice" style="display:none;text-align:center;">
+        <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🎤</button>
+        <p style="font-size:0.85rem;color:var(--text-light);" id="voice-status">Tap the mic to speak</p>
+        <div id="voice-result" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Image Tool -->
+      <div id="tool-image" style="display:none;">
+        <input type="file" id="img-upload" accept="image/*" style="display:none;" onchange="handleImageUpload(event)" />
+        <button class="btn-pink" id="img-choose-btn" style="width:100%;margin-bottom:12px;"
+          onclick="document.getElementById('img-upload').click()">📷 Choose Image</button>
+        <div id="img-preview"></div>
+        <input class="auth-input" type="text" id="img-question" placeholder="Ask a question about this image..." />
+        <button class="btn-primary" id="img-ask-btn" style="width:100%;" onclick="askAboutImage()">Ask AI →</button>
+      </div>
+
+      <!-- YouTube Tool -->
+      <div id="tool-youtube" style="display:none;">
+        <div class="field">
+          <label id="yt-label">Paste YouTube URL:</label>
+          <input class="auth-input" type="url" id="yt-url" placeholder="https://youtube.com/watch?v=..." />
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="analyzeYT()">
+          <span id="yt-btn-text">Explain in my language →</span>
+        </button>
+      </div>
+
+      <!-- Text Tool -->
+      <div id="tool-text" style="display:none;">
+        <div class="field">
+          <label id="text-label">Your question:</label>
+          <textarea class="auth-input" id="text-q" rows="4" placeholder="Type or paste text, then ask anything..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="askText()">
+          <span id="text-btn-text">Get AI Answer →</span>
+        </button>
+      </div>
+
+      <!-- AI Response Area -->
+      <div id="ai-response-area" style="margin-top:16px;"></div>
+
+      <div class="btn-row" style="margin-top:24px;">
+        <button class="btn-secondary" id="results-back-btn" onclick="goTo('screen-result')">← Results</button>
+        <button class="btn-primary btn-home" onclick="goTo('screen-welcome')">Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
